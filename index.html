@@ -1,0 +1,57 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>IQ Stock Chart - NASDAQ</title>
+    <link rel="stylesheet" href="styles.css">
+    <script src="https://cdn.jsdelivr.net/npm/chart.js@4.4.0/dist/chart.umd.min.js"></script>
+    <script src="https://cdn.jsdelivr.net/npm/chartjs-adapter-date-fns@3.0.0/dist/chartjs-adapter-date-fns.bundle.min.js"></script>
+</head>
+<body>
+    <div class="container">
+        <header>
+            <h1>IQ Stock Price Analysis</h1>
+            <p class="subtitle">NASDAQ - 5 Year Historical Data with Year-Over-Year Comparison</p>
+        </header>
+
+        <div class="controls">
+            <div class="control-group">
+                <label for="startDate">Start Date:</label>
+                <input type="date" id="startDate" />
+            </div>
+            <div class="control-group">
+                <label for="endDate">End Date:</label>
+                <input type="date" id="endDate" />
+            </div>
+            <div class="control-group">
+                <button id="updateChart" class="btn-primary">Update Chart</button>
+                <button id="loadData" class="btn-secondary">Load 5 Year Data</button>
+            </div>
+        </div>
+
+        <div class="status" id="status">
+            <p>Click "Load 5 Year Data" to fetch historical stock data for ticker IQ</p>
+        </div>
+
+        <div class="chart-container">
+            <canvas id="priceChart"></canvas>
+        </div>
+
+        <div class="chart-container">
+            <canvas id="volumeChart"></canvas>
+        </div>
+
+        <div class="info-panel">
+            <h3>About This Chart</h3>
+            <ul>
+                <li><strong>Current Period:</strong> Blue line shows the stock price for the selected date range</li>
+                <li><strong>Year Ago:</strong> Orange line shows the price on the same date one year earlier</li>
+                <li><strong>Volume:</strong> Bar chart shows daily trading volume</li>
+            </ul>
+        </div>
+    </div>
+
+    <script src="app.js"></script>
+</body>
+</html>
